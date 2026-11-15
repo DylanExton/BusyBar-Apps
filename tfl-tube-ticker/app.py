@@ -16,7 +16,7 @@ log_formatter = logging.Formatter("%(asctime)s - %(levelname)s -  %(name)s - %(m
 output_handler.setFormatter(log_formatter)
 logger = logging.getLogger("tfl-tube-ticker")
 logger.addHandler(output_handler)
-logger.setLevel(logging.INFO)
+logger.setLevel(logging.DEBUG)
 
 ### ---- BUSYBAR VARIABLES ---- ###
 ROW_Y = [0, 8]  # The heights for each row to be drawn
@@ -208,7 +208,6 @@ def get_station_arrivals(naptan: str, line: str, direction: str) -> list[Arrival
     logger.debug("Sent the following request: " + resp.url)
     resp.raise_for_status()
     arrivals = resp.json()
-
     filtered = [
         Arrival(
             lineId=a.get("lineId", "?"),
@@ -308,7 +307,7 @@ def draw_error_message(bb: BusyBar, message: str) -> None:
     )
 
 def build_pages(departures: list[Arrival], hold_first: bool) -> list[Page]:
-    n = len(departures)
+    n = min(len(departures),9)
     if n == 0:
         return [[]]
     if n == 1:
