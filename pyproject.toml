@@ -1,0 +1,9 @@
+[project]
+name = "busybar-apps"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "busylib>=2.6.1",
+    "pydantic>=2.14.2",
+    "requests>=2.34.2",
+]
