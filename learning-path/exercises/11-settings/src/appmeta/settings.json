@@ -1,0 +1,36 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "status": {
+      "type": "enum",
+      "label": "Status",
+      "default": "busy",
+      "options": [
+        { "value": "busy", "label": "Busy" },
+        { "value": "free", "label": "Free" },
+        { "value": "meeting", "label": "In a meeting" },
+        { "value": "lunch", "label": "At lunch" },
+        { "value": "custom", "label": "Custom text" }
+      ]
+    },
+    "custom_text": {
+      "type": "string",
+      "label": "Custom text",
+      "description": "Shown when Status is Custom text. Edit it in the web UI.",
+      "default": "Back soon",
+      "max_length": 40
+    },
+    "color": {
+      "type": "color",
+      "label": "Colour",
+      "default": "#F08000"
+    },
+    "blink_led": {
+      "type": "boolean",
+      "label": "Blink LED",
+      "description": "Blink the status LED when the sign appears.",
+      "default": true
+    }
+  }
+}

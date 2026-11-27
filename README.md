@@ -32,3 +32,17 @@ See [`tfl-tube-ticker-js/README.md`](tfl-tube-ticker-js/README.md) for the contr
 
 ## JS App Guide:
 Steps, rules and gotchas for building Busy Bar JavaScript apps, with drop-in helpers (drawing, input, menus, fetch, settings, storage), six small examples, and a Node simulator for testing apps without a bar. See [`js-app-guide/README.md`](js-app-guide/README.md).
+
+---
+
+## Learning Path:
+Fourteen exercise apps for learning to write Busy Bar JS apps from scratch, no JavaScript experience needed: from drawing "Hello" to a full Pomodoro timer with menus and saved data. Each has a starter with TODOs, hints and a solution, and runs in a simulator or on the bar.
+
+```sh
+cd learning-path
+npm install
+cd exercises/01-hello-bar
+npm run sim      # or: npm run bar
+```
+
+See [`learning-path/README.md`](learning-path/README.md).

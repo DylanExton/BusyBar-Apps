@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "id": "app.learn.10-reaction-game",
+  "name": "L10 Reaction Game",
+  "version": "1.0.0",
+  "api_version": "27.12.0",
+  "description": "Learning path exercise",
+  "author": "Learning path",
+  "debug": false
+}
