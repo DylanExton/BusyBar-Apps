@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "id": "app.dylan_exton.tfl-ticker",
+  "name": "TfL Tube Ticker",
+  "version": "0.1.0",
+  "api_version": "27.12.0",
+  "description": "Live London Underground arrivals ticker",
+  "author": "Dylan Exton",
+  "heap_size_kib": 256
+}

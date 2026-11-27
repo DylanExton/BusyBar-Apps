@@ -14,3 +14,16 @@ python app.py --station "turnham green" --line district --dir eastbound
 ```
 
 See [`tfl-tube-ticker/README.md`](tfl-tube-ticker/README.md) for the full options and details.
+
+---
+
+## TfL Tube Ticker (JS app):
+The same ticker as a JavaScript app installed on the Busy Bar, so it runs without a computer attached. Line, station, direction and more are set from the bar's controls or its settings screen.
+
+```bash
+cd tfl-tube-ticker-js
+npm install
+npm run build && npm run app:install && npm run app:run
+```
+
+See [`tfl-tube-ticker-js/README.md`](tfl-tube-ticker-js/README.md) for the controls and settings.

@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "line": {
+      "type": "enum",
+      "label": "Line",
+      "default": "district",
+      "options": [
+        { "value": "bakerloo", "label": "Bakerloo" },
+        { "value": "central", "label": "Central" },
+        { "value": "circle", "label": "Circle" },
+        { "value": "district", "label": "District" },
+        { "value": "hammersmith-city", "label": "Hammersmith & City" },
+        { "value": "jubilee", "label": "Jubilee" },
+        { "value": "metropolitan", "label": "Metropolitan" },
+        { "value": "northern", "label": "Northern" },
+        { "value": "piccadilly", "label": "Piccadilly" },
+        { "value": "victoria", "label": "Victoria" },
+        { "value": "waterloo-city", "label": "Waterloo & City" }
+      ]
+    },
+    "station": {
+      "type": "string",
+      "label": "Station",
+      "description": "Station name on the chosen line, e.g. Earl's Court. Easier to pick from the in-app menu (press OK).",
+      "default": "Earl's Court",
+      "min_length": 1,
+      "max_length": 64
+    },
+    "direction": {
+      "type": "enum",
+      "label": "Direction",
+      "default": "westbound",
+      "options": [
+        { "value": "all", "label": "All" },
+        { "value": "northbound", "label": "Northbound" },
+        { "value": "southbound", "label": "Southbound" },
+        { "value": "eastbound", "label": "Eastbound" },
+        { "value": "westbound", "label": "Westbound" },
+        { "value": "inner rail", "label": "Inner Rail" },
+        { "value": "outer rail", "label": "Outer Rail" }
+      ]
+    },
+    "hold_first": {
+      "type": "boolean",
+      "label": "Hold first",
+      "description": "Keep the nearest arrival on the top row; only the bottom row cycles.",
+      "default": false
+    },
+    "scroll_interval": {
+      "type": "integer",
+      "label": "Page time (s)",
+      "description": "Seconds each page is shown before moving to the next.",
+      "default": 5,
+      "min": 2,
+      "max": 30,
+      "step": 1
+    },
+    "refresh_interval": {
+      "type": "integer",
+      "label": "Refresh (s)",
+      "description": "Seconds between TfL data refreshes.",
+      "default": 30,
+      "min": 15,
+      "max": 300,
+      "step": 5
+    },
+    "text_color": {
+      "type": "color",
+      "label": "Text colour",
+      "default": "#F08000"
+    },
+    "test_mode": {
+      "type": "boolean",
+      "label": "Test data",
+      "description": "Show built-in sample arrivals instead of live TfL data.",
+      "default": false
+    }
+  }
+}
