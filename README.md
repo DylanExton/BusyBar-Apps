@@ -27,3 +27,8 @@ npm run build && npm run app:install && npm run app:run
 ```
 
 See [`tfl-tube-ticker-js/README.md`](tfl-tube-ticker-js/README.md) for the controls and settings.
+
+---
+
+## JS App Guide:
+Steps, rules and gotchas for building Busy Bar JavaScript apps, with drop-in helpers (drawing, input, menus, fetch, settings, storage), six small examples, and a Node simulator for testing apps without a bar. See [`js-app-guide/README.md`](js-app-guide/README.md).

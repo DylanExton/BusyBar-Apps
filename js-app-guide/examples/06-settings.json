@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Name",
+      "description": "Who to greet. Strings can only be edited in the web UI, not on the bar.",
+      "default": "friend",
+      "max_length": 32
+    },
+    "color": {
+      "type": "color",
+      "label": "Colour",
+      "default": "#F08000"
+    },
+    "size": {
+      "type": "enum",
+      "label": "Text size",
+      "default": "small",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "bold", "label": "Bold" }
+      ]
+    },
+    "show_count": {
+      "type": "boolean",
+      "label": "Show launch count",
+      "default": true
+    }
+  }
+}
