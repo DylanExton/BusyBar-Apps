@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "id": "app.learn.p02-acceleration",
+  "name": "P02 Acceleration",
+  "version": "1.0.0",
+  "api_version": "27.12.0",
+  "description": "Learning path exercise (primitives)",
+  "author": "Learning path",
+  "debug": false
+}

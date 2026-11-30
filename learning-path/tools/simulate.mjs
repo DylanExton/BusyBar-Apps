@@ -51,18 +51,35 @@ const stamp = () => `[${((Date.now() - t0) / 1000).toFixed(1).padStart(5)}s]`
 const screen = new Map()
 let lastPrinted = ''
 
+// XPM2: "! XPM2", then "width height ncolors cpp", then ncolors colour lines, then the pixel rows.
+function xpm(data) {
+  const lines = String(data).split('\n')
+  const [width, height, colors] = (lines[1] ?? '').trim().split(/\s+/).map(Number)
+  return { width, height, rows: lines.slice(2 + colors, 2 + colors + height) }
+}
+
 function describe(e) {
   const where = `@${e.x ?? 0},${e.y ?? 0}`
   if (e.type === 'text') return `${e.id}${where}=${JSON.stringify(e.text)}`
   if (e.type === 'rectangle') return `${e.id}${where}=<rect ${e.width}x${e.height}${e.fill === 'solid' ? ' filled' : ''}>`
+  if (e.type === 'xpmbitmap') {
+    const { width, height } = xpm(e.data)
+    return `${e.id}${where}=<xpmbitmap ${width}x${height}>`
+  }
   return `${e.id}${where}=<${e.type}>`
 }
 
 function printScreen() {
   const els = [...screen.values()].sort((a, b) => (a.y ?? 0) - (b.y ?? 0) || (a.x ?? 0) - (b.x ?? 0))
+  const bitmaps = els.filter((e) => e.type === 'xpmbitmap')
   const out = els.map(describe).join('  ')
-  if (out !== lastPrinted) console.log(`${stamp()} screen: ${out || '(empty)'}`)
-  lastPrinted = out
+  const key = out + bitmaps.map((e) => e.data).join('\n')
+  if (key !== lastPrinted) {
+    console.log(`${stamp()} screen: ${out || '(empty)'}`)
+    // Bitmaps are printed as their pixel rows, one character per pixel, as the app wrote them.
+    for (const e of bitmaps) for (const row of xpm(e.data).rows) console.log(`         | ${row}`)
+  }
+  lastPrinted = key
 }
 
 function json(res, body, status = 200) {
@@ -87,8 +104,9 @@ createServer((req, res) => {
       return json(res, { result: 'OK' })
     }
     if (route === 'DELETE /api/display/draw') {
-      const ids = url.searchParams.get('element_ids')
-      if (ids) for (const id of ids.split(',')) screen.delete(id)
+      // busy-lib sends the ids in the JSON body; a query string is accepted too.
+      const ids = (body ? JSON.parse(body).element_ids : undefined) ?? url.searchParams.get('element_ids')?.split(',')
+      if (ids) for (const id of ids) screen.delete(id)
       else screen.clear()
       printScreen()
       return json(res, { result: 'OK' })

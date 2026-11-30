@@ -23,7 +23,7 @@ What that does: downloads the tools listed in `package.json` into `node_modules/
 - `typescript`, which checks your code.
 
 It's installed once here, and `tools/link-exercises.mjs` (run automatically afterwards) links every
-exercise to that one copy, so you don't need 14 installs.
+exercise, in `exercises/` and `primitives/`, to that one copy, so you don't need an install for each.
 
 Open the `learning-path` folder in your editor (VS Code or Cursor). The red squiggles and the
 pop-ups you get when hovering over code come from TypeScript, and they're the fastest way to learn
@@ -182,6 +182,8 @@ listener. Hold Back to force it closed. `npm run sim` shows what's still running
 
 ## After the path
 
+- Do the second path, [primitives](primitives): eight apps that each build a reusable control, from a
+  box you fill with the wheel to a scrolling a–z keyboard and a pixel canvas. It uses this setup.
 - Read the [JS app guide](../js-app-guide): the reference for everything here, with reusable helpers.
 - Start your own app: `npm create @busy-app/app@latest my-app`. It's set up like these exercises,
   with its own `npm install`.

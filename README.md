@@ -46,3 +46,5 @@ npm run sim      # or: npm run bar
 ```
 
 See [`learning-path/README.md`](learning-path/README.md).
+
+A second path, [`learning-path/primitives`](learning-path/primitives/README.md), builds reusable controls in eight more apps: a box you fill by turning the wheel, acceleration, a colour mixer, letter wheels, a scrolling a–z strip, a keyboard, an `await ask("Your name?")` prompt and a pixel canvas.

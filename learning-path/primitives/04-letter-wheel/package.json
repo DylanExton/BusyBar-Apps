@@ -1,0 +1,15 @@
+{
+  "name": "learn-p04-letter-wheel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "busy-cli build",
+    "app:install": "busy-cli app install",
+    "app:run": "busy-cli app run",
+    "app:stop": "busy-cli app stop",
+    "app:uninstall": "busy-cli app uninstall",
+    "bar": "node ../../tools/bar.mjs",
+    "sim": "busy-cli build --addr 127.0.0.1:8765 --no-minify --emit dir --out .sim && node ../../tools/simulate.mjs .sim"
+  }
+}
